@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Pivot to a mobile-first, installable Android PWA version of \"Negentropy Nanofile Nation\" that uses the user's existing high-performance particle/simulation math (not a replacement simulator), with no login and no saving/persistence, and with the simulation reliably visible and performant on mobile.",
+  "architectural_notes": [
+    "App should include a stress-test/performance mode to measure/drive rendering + simulation load.",
+    "Include an integrated documentation/spec section (spec sheet) within the web app.",
+    "Project flow should respect explicit user consent before build/deploy actions (gate on clear 'go').",
+    "Prioritize mobile-first rendering and responsive canvas/layout so the simulator is visible and usable on phones (no reliance on desktop mode).",
+    "Simulator implementation should be swappable/replaceable to allow integrating the user's own simulation codepath for performance parity."
+  ],
+  "known_issues": [
+    "On mobile, the simulation is not visible/usable; requiring desktop mode worsens UX.",
+    "Current simulator performance is far below expectations (e.g., ~2 FPS at low particle counts vs user's reported 1.36M+ particles in their implementation)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-the-app-shell-and-navigation-for-a-full-web-app-named-negentropy-nanofile-nation-with-three-primary-sections-1-simulator-interactive-5d-hyperslice-visualization-2-stress-test-performance-harness-and-3-spec-sheet-highly-detailed-in-app-documentation",
+      "title": "Create the app shell and navigation for a full web app named “Negentropy Nanofile Nation” with three primary sections: (1) Simulator (interactive 5D hyperslice visualization), (2) Stress Test (performance harness), and (3) Spec Sheet (highly detailed in-app documentation).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-coherent-visual-theme-inspired-by-the-uploaded-revelation-core-terminal-aesthetic-black-background-neon-green-monochrome-typography-thin-grid-box-outlines-crt-glow-accents-and-consistent-spacing-typography-rules-across-all-pages",
+      "title": "Implement a coherent visual theme inspired by the uploaded “Revelation Core”/terminal aesthetic: black background, neon-green monochrome typography, thin grid/box outlines, CRT glow accents, and consistent spacing/typography rules across all pages.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-5d-hyperslice-strand-simulator-as-an-interactive-visualization-using-a-performant-render-loop-three-js-via-react-three-fiber-provide-controls-to-adjust-simulation-parameters-e-g-strand-count-noise-tension-time-step-projection-mode-and-render-a-stable-2d-3d-hyperslice-projection-that-visibly-changes-with-parameters",
+      "title": "Build the 5D hyperslice “strand” simulator as an interactive visualization using a performant render loop (Three.js via React Three Fiber). Provide controls to adjust simulation parameters (e.g., strand count, noise/tension, time step, projection mode), and render a stable 2D/3D hyperslice projection that visibly changes with parameters.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-stress-test-harness-that-can-deliberately-scale-workload-and-report-performance-metrics-in-real-time-fps-frame-time-cpu-time-estimate-memory-estimate-where-available-object-particle-counts-include-presets-and-a-step-up-step-down-progression-mode-that-runs-timed-phases-and-logs-results",
+      "title": "Add a Stress Test harness that can deliberately scale workload and report performance metrics in real time (FPS, frame time, CPU time estimate, memory estimate where available, object/particle counts). Include presets and a step-up/step-down progression mode that runs timed phases and logs results.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-stress-test-run-summaries-and-user-simulation-presets-on-the-internet-computer-backend-so-results-survive-reloads-expose-backend-apis-to-save-preset-list-presets-delete-preset-save-run-summary-list-run-summaries-delete-run-summary",
+      "title": "Persist Stress Test run summaries and user simulation presets on the Internet Computer backend so results survive reloads. Expose backend APIs to: save preset, list presets, delete preset, save run summary, list run summaries, delete run summary.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-highly-detailed-in-app-spec-sheet-section-that-documents-the-simulator-and-stress-harness-it-must-include-conceptual-overview-parameter-definitions-strand-projection-model-description-performance-harness-methodology-and-structured-tables-including-a-section-for-the-user-s-67-point-grid-bit-weight-concept-as-a-documented-reference",
+      "title": "Create a highly detailed in-app Spec Sheet section that documents the simulator and stress harness. It must include: conceptual overview, parameter definitions, strand/projection model description, performance harness methodology, and structured tables (including a section for the user’s “67-point grid”/bit-weight concept as a documented reference).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-export-import-flow-for-presets-and-run-summaries-json-download-upload-to-allow-moving-configurations-and-results-between-environments-without-external-services",
+      "title": "Add an export/import flow for presets and run summaries (JSON download/upload) to allow moving configurations and results between environments without external services.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-safety-load-guard-ui-that-warns-users-before-enabling-extreme-stress-settings-provides-a-one-click-emergency-stop-halts-animation-loops-and-releases-resources-and-prevents-accidental-runaway-settings-on-mobile-devices",
+      "title": "Add a “Safety/Load Guard” UI that warns users before enabling extreme stress settings, provides a one-click ‘Emergency Stop’ (halts animation loops and releases resources), and prevents accidental runaway settings on mobile devices.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-static-visual-assets-aligned-with-the-app-theme-logo-background-pattern-icon-store-generated-assets-in-frontend-public-assets-generated-and-use-them-in-the-ui-header-logo-subtle-background",
+      "title": "Generate and include static visual assets aligned with the app theme (logo + background pattern + icon). Store generated assets in frontend/public/assets/generated and use them in the UI (header/logo, subtle background).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-refactor-the-simulator-rendering-pipeline-so-it-can-run-the-user-s-particle-simulation-implementation-their-math-instead-of-the-current-generated-5d-strand-placeholder-by-introducing-a-clear-swappable-simulation-kernel-interface-and-a-dedicated-module-file-where-the-user-s-algorithm-can-be-inserted-verbatim",
+      "title": "Refactor the Simulator rendering pipeline so it can run the user’s particle/simulation implementation (their math) instead of the current generated 5D strand placeholder, by introducing a clear, swappable simulation-kernel interface and a dedicated module file where the user’s algorithm can be inserted verbatim.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-simulator-performance-bottlenecks-by-eliminating-per-frame-allocations-and-expensive-re-binding-of-bufferattributes-update-positions-colors-in-place-using-preallocated-typed-arrays-and-mark-attributes-for-update-so-the-simulator-can-scale-to-high-particle-counts-without-collapsing-to-2-fps-at-low-counts",
+      "title": "Fix the Simulator performance bottlenecks by eliminating per-frame allocations and expensive re-binding of BufferAttributes; update positions/colors in-place using preallocated typed arrays and mark attributes for update, so the Simulator can scale to high particle counts without collapsing to ~2 FPS at low counts.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-simulator-reliably-visible-and-usable-on-mobile-devices-no-desktop-mode-required-by-fixing-layout-sizing-and-providing-a-mobile-first-canvas-presentation-that-fills-available-viewport-space-and-maintains-correct-aspect-ratio",
+      "title": "Make the Simulator reliably visible and usable on mobile devices (no desktop mode required) by fixing layout sizing and providing a mobile-first canvas presentation that fills available viewport space and maintains correct aspect ratio.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-in-simulation-hud-overlay-terminal-style-that-mirrors-the-user-s-reference-screenshot-style-prominently-display-particle-count-and-core-runtime-stats-and-include-an-explicit-attribution-line-indicating-the-simulation-math-is-the-user-s-implementation-when-the-user-kernel-is-active",
+      "title": "Add an in-simulation HUD overlay (terminal-style) that mirrors the user’s reference screenshot style: prominently display particle count and core runtime stats, and include an explicit attribution line indicating the simulation math is the user’s implementation when the user kernel is active.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create full web app combining stress test harness with interactive simulations (aiming at a 5D hyperslice)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add highly detailed in-app spec sheet/docs section covering strands, rules, tables, and simulation definitions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement \"strand\" visualization/interaction layer integrated with the simulations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Integrate the user's existing particle/simulation implementation (their math/code) into the app instead of the current placeholder strand simulator",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Fix mobile rendering/visibility and performance so the simulation displays correctly on phones without requiring desktop mode",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add PWA support (installable on Android) with no login and no saving/persistence; free permanent production-style deployment",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "negentropy nanofile nation",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

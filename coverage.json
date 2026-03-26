@@ -1,0 +1,113 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T09:05:14.564Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Refactor the Simulator rendering pipeline so it can run the user’s particle/simulation implementation (their math) instead of the current generated 5D strand placeholder, by introducing a clear, swappable simulation-kernel interface and a dedicated module file where the user’s algorithm can be inserted verbatim.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/simulator/kernel/SimulationKernel.ts",
+          "frontend/src/simulator/kernel/placeholderKernel.ts",
+          "frontend/src/simulator/kernel/userKernel.ts",
+          "frontend/src/simulator/kernel/registry.ts",
+          "frontend/src/simulator/state/useSimulatorState.ts",
+          "frontend/src/simulator/ui/SimulatorControls.tsx",
+          "frontend/src/simulator/HypersliceCanvas.tsx",
+          "frontend/src/simulator/model/hypersliceMath.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/simulator/kernel/SimulationKernel.ts",
+          "frontend/src/simulator/kernel/placeholderKernel.ts",
+          "frontend/src/simulator/kernel/userKernel.ts",
+          "frontend/src/simulator/kernel/registry.ts",
+          "frontend/src/simulator/state/useSimulatorState.ts",
+          "frontend/src/simulator/ui/SimulatorControls.tsx",
+          "frontend/src/simulator/HypersliceCanvas.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Fix the Simulator performance bottlenecks by eliminating per-frame allocations and expensive re-binding of BufferAttributes; update positions/colors in-place using preallocated typed arrays and mark attributes for update, so the Simulator can scale to high particle counts without collapsing to ~2 FPS at low counts.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/simulator/HypersliceCanvas.tsx",
+          "frontend/src/simulator/kernel/placeholderKernel.ts",
+          "frontend/src/simulator/ui/useSimulatorHudStats.ts",
+          "frontend/src/simulator/ui/SimulatorHud.tsx",
+          "frontend/src/simulator/HypersliceCanvas.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/simulator/HypersliceCanvas.tsx",
+          "frontend/src/simulator/kernel/placeholderKernel.ts",
+          "frontend/src/simulator/ui/useSimulatorHudStats.ts",
+          "frontend/src/simulator/ui/SimulatorHud.tsx",
+          "frontend/src/simulator/HypersliceCanvas.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Make the Simulator reliably visible and usable on mobile devices (no desktop mode required) by fixing layout sizing and providing a mobile-first canvas presentation that fills available viewport space and maintains correct aspect ratio.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/SimulatorPage.tsx",
+          "frontend/src/simulator/HypersliceCanvas.tsx",
+          "frontend/src/components/terminal/TerminalCard.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/SimulatorPage.tsx",
+          "frontend/src/simulator/HypersliceCanvas.tsx",
+          "frontend/src/components/terminal/TerminalCard.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add an in-simulation HUD overlay (terminal-style) that mirrors the user’s reference screenshot style: prominently display particle count and core runtime stats, and include an explicit attribution line indicating the simulation math is the user’s implementation when the user kernel is active.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/simulator/ui/SimulatorHud.tsx",
+          "frontend/src/simulator/HypersliceCanvas.tsx",
+          "frontend/src/simulator/state/useSimulatorState.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/simulator/ui/SimulatorHud.tsx",
+          "frontend/src/simulator/HypersliceCanvas.tsx",
+          "frontend/src/simulator/state/useSimulatorState.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/terminal/TerminalCard.tsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/SimulatorPage.tsx",
+    "frontend/src/simulator/HypersliceCanvas.tsx",
+    "frontend/src/simulator/kernel/SimulationKernel.ts",
+    "frontend/src/simulator/kernel/placeholderKernel.ts",
+    "frontend/src/simulator/kernel/registry.ts",
+    "frontend/src/simulator/kernel/userKernel.ts",
+    "frontend/src/simulator/state/useSimulatorState.ts",
+    "frontend/src/simulator/ui/SimulatorControls.tsx",
+    "frontend/src/simulator/ui/SimulatorHud.tsx",
+    "frontend/src/simulator/ui/useSimulatorHudStats.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

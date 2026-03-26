@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Terminal/CRT theme - Neon green on black */
+    --background: oklch(0.1 0 0);
+    --foreground: oklch(0.95 0.15 145);
+    
+    --card: oklch(0.12 0 0);
+    --card-foreground: oklch(0.95 0.15 145);
+    
+    --popover: oklch(0.12 0 0);
+    --popover-foreground: oklch(0.95 0.15 145);
+    
+    --primary: oklch(0.85 0.2 145);
+    --primary-foreground: oklch(0.1 0 0);
+    
+    --secondary: oklch(0.25 0.05 145);
+    --secondary-foreground: oklch(0.95 0.15 145);
+    
+    --muted: oklch(0.2 0.02 145);
+    --muted-foreground: oklch(0.6 0.1 145);
+    
+    --accent: oklch(0.75 0.25 145);
+    --accent-foreground: oklch(0.1 0 0);
+    
+    --destructive: oklch(0.6 0.25 25);
+    --destructive-foreground: oklch(0.98 0 0);
+    
+    --border: oklch(0.3 0.1 145);
+    --input: oklch(0.25 0.05 145);
+    --ring: oklch(0.85 0.2 145);
+    
+    --radius: 0.25rem;
+  }
+
+  .dark {
+    --background: oklch(0.1 0 0);
+    --foreground: oklch(0.95 0.15 145);
+    
+    --card: oklch(0.12 0 0);
+    --card-foreground: oklch(0.95 0.15 145);
+    
+    --popover: oklch(0.12 0 0);
+    --popover-foreground: oklch(0.95 0.15 145);
+    
+    --primary: oklch(0.85 0.2 145);
+    --primary-foreground: oklch(0.1 0 0);
+    
+    --secondary: oklch(0.25 0.05 145);
+    --secondary-foreground: oklch(0.95 0.15 145);
+    
+    --muted: oklch(0.2 0.02 145);
+    --muted-foreground: oklch(0.6 0.1 145);
+    
+    --accent: oklch(0.75 0.25 145);
+    --accent-foreground: oklch(0.1 0 0);
+    
+    --destructive: oklch(0.6 0.25 25);
+    --destructive-foreground: oklch(0.98 0 0);
+    
+    --border: oklch(0.3 0.1 145);
+    --input: oklch(0.25 0.05 145);
+    --ring: oklch(0.85 0.2 145);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Courier New', Courier, monospace;
+    background-image: url('/assets/generated/crt-grid-bg.dim_1920x1080.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+  }
+}
+
+@layer utilities {
+  /* Terminal text styling */
+  .terminal-text {
+    color: oklch(0.85 0.2 145);
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 8px oklch(0.85 0.2 145 / 0.5);
+  }
+
+  /* Terminal card with glow effect */
+  .terminal-card {
+    background: oklch(0.08 0 0 / 0.95);
+    border: 1px solid oklch(0.3 0.1 145);
+    box-shadow: 
+      0 0 20px oklch(0.85 0.2 145 / 0.15),
+      inset 0 0 40px oklch(0.85 0.2 145 / 0.05);
+    border-radius: 0.25rem;
+  }
+
+  /* Terminal button */
+  .terminal-button {
+    background: oklch(0.15 0.05 145);
+    color: oklch(0.85 0.2 145);
+    border: 1px solid oklch(0.3 0.1 145);
+    text-shadow: 0 0 8px oklch(0.85 0.2 145 / 0.5);
+    transition: all 0.2s;
+  }
+
+  .terminal-button:hover {
+    background: oklch(0.2 0.08 145);
+    box-shadow: 0 0 15px oklch(0.85 0.2 145 / 0.3);
+  }
+
+  /* Terminal input */
+  .terminal-input {
+    background: oklch(0.12 0 0);
+    border: 1px solid oklch(0.3 0.1 145);
+    color: oklch(0.85 0.2 145);
+    caret-color: oklch(0.85 0.2 145);
+  }
+
+  .terminal-input:focus {
+    outline: none;
+    border-color: oklch(0.85 0.2 145);
+    box-shadow: 0 0 10px oklch(0.85 0.2 145 / 0.3);
+  }
+
+  /* Terminal slider */
+  .terminal-slider [role="slider"] {
+    background: oklch(0.85 0.2 145);
+    border: 2px solid oklch(0.85 0.2 145);
+    box-shadow: 0 0 10px oklch(0.85 0.2 145 / 0.5);
+  }
+
+  .terminal-slider [role="slider"]:focus {
+    box-shadow: 0 0 15px oklch(0.85 0.2 145 / 0.7);
+  }
+
+  /* Scanline effect */
+  .scanlines {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanlines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      oklch(0 0 0 / 0.05) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Mobile viewport utilities */
+  .min-h-screen-mobile {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .h-screen-mobile {
+    height: 100vh;
+    height: 100dvh;
+  }
+}

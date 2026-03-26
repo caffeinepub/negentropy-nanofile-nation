@@ -1,0 +1,153 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Swappable simulation kernel + performance & mobile fixes for Simulator",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Introduce a clear, swappable simulation-kernel interface and a dedicated user-kernel module, refactoring the Simulator renderer to run either the fallback placeholder kernel or the user’s pasted math without rewriting rendering code.",
+      "acceptanceCriteria": [
+        "There is a documented, code-level interface/contract for a simulation kernel (e.g., init/update that fills typed arrays for positions/colors) used by the Simulator renderer.",
+        "The current placeholder strand generator remains available as a fallback kernel, but the app can be switched to use the user kernel without rewriting the renderer.",
+        "A single, clearly named source file/module exists for the user’s simulation math insertion (with comments indicating exactly what to paste/replace), and the Simulator uses it when selected.",
+        "No user-facing copy claims the simulation math is authored by the app; attribution wording is supported (see REQ-13)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/simulator/kernel/SimulationKernel.ts",
+          "operation": "create",
+          "description": "Create the code-level simulation kernel contract (typed arrays in/out, init/update lifecycle, optional parameter hooks) with documentation comments describing exactly what the renderer expects."
+        },
+        {
+          "path": "frontend/src/simulator/kernel/placeholderKernel.ts",
+          "operation": "create",
+          "description": "Implement a fallback kernel that reproduces the current look/behavior using the existing hyperslice math, but adapted to fill preallocated typed arrays in-place (no renderer changes required when switching kernels)."
+        },
+        {
+          "path": "frontend/src/simulator/kernel/userKernel.ts",
+          "operation": "create",
+          "description": "Create the dedicated user insertion module that implements the SimulationKernel contract with clear comments indicating exactly what code the user should paste/replace (verbatim), and what must be preserved to satisfy the renderer contract."
+        },
+        {
+          "path": "frontend/src/simulator/kernel/registry.ts",
+          "operation": "create",
+          "description": "Add a small registry/helper that maps kernel mode to the active kernel implementation and exposes display names for UI selection."
+        },
+        {
+          "path": "frontend/src/simulator/state/useSimulatorState.ts",
+          "operation": "modify",
+          "description": "Extend simulator state to include the selected kernel mode (e.g., placeholder vs user) and a setter, ensuring the renderer can switch kernels without needing refactors elsewhere."
+        },
+        {
+          "path": "frontend/src/simulator/ui/SimulatorControls.tsx",
+          "operation": "modify",
+          "description": "Add a kernel selector control wired to simulator state (use the existing shadcn-ui Select components already in use for Projection Mode). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/simulator/HypersliceCanvas.tsx",
+          "operation": "modify",
+          "description": "Refactor the renderer to depend on the SimulationKernel contract: initialize the active kernel, allocate shared typed arrays once, call kernel update each frame to fill arrays, and keep rendering logic independent from kernel math."
+        },
+        {
+          "path": "frontend/src/simulator/model/hypersliceMath.ts",
+          "operation": "modify",
+          "description": "Adjust/retain the current placeholder math as an internal helper for the placeholder kernel (or move any renderer-coupled logic out), ensuring the placeholder kernel remains available as a fallback implementation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Eliminate per-frame allocations and attribute rebinding in the Simulator by updating BufferAttributes in-place via preallocated typed arrays, and add an on-screen FPS readout to demonstrate stability improvements.",
+      "acceptanceCriteria": [
+        "The render loop does not allocate new Float32Array buffers every frame for positions/colors at steady state.",
+        "The render loop does not call geometry.setAttribute(...) every frame for existing attributes; it updates the underlying array data and sets needsUpdate flags appropriately.",
+        "A basic on-screen FPS readout (or reuse of an existing metrics hook) demonstrates improved stability versus the previous implementation at the same count settings.",
+        "Performance-critical randomness is not recalculated per particle per frame unless explicitly required by the active kernel."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/simulator/HypersliceCanvas.tsx",
+          "operation": "modify",
+          "description": "Replace per-frame Float32Array creation and geometry.setAttribute calls with a steady-state pipeline: preallocate position/color arrays and BufferAttributes, update their contents in-place, and toggle needsUpdate flags; reallocate only when particle count changes."
+        },
+        {
+          "path": "frontend/src/simulator/kernel/placeholderKernel.ts",
+          "operation": "modify",
+          "description": "Ensure the placeholder kernel avoids per-frame per-particle randomness unless required (e.g., precompute noise seeds/offsets in init and reuse during update) to improve FPS stability."
+        },
+        {
+          "path": "frontend/src/simulator/ui/useSimulatorHudStats.ts",
+          "operation": "create",
+          "description": "Create a lightweight stats hook for the Simulator HUD that computes FPS using requestAnimationFrame but only updates React state at a reasonable cadence (e.g., 2–4 times/sec) to avoid per-frame React rerenders."
+        },
+        {
+          "path": "frontend/src/simulator/ui/SimulatorHud.tsx",
+          "operation": "create",
+          "description": "Implement a minimal HUD overlay view that reads FPS (from the new hook) and particle count (from simulator/kernel buffers) without impacting render performance."
+        },
+        {
+          "path": "frontend/src/simulator/HypersliceCanvas.tsx",
+          "operation": "modify",
+          "description": "Wire the HUD stats sampling into the canvas wrapper so it reflects the actual running render loop (and keeps the HUD overlay updated without coupling to three.js internals)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Make the Simulator visible and usable on mobile with a mobile-first layout and reliable canvas sizing that fills available viewport space while maintaining aspect ratio and avoiding near-zero-height containers.",
+      "acceptanceCriteria": [
+        "On narrow/mobile widths, the Simulator canvas has a responsive height (not a fixed desktop-centric height) and is visible without enabling desktop mode.",
+        "The Simulator page layout adapts so the canvas remains prominent (e.g., canvas first, controls below or collapsible) and does not render at near-zero height due to parent/container sizing.",
+        "A user can interact with the scene on mobile without controls obstructing the visualization (e.g., scroll/overflow behavior is correct)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SimulatorPage.tsx",
+          "operation": "modify",
+          "description": "Update the Simulator page layout to be mobile-first: ensure the canvas card uses responsive viewport-based height on small screens, keep the canvas first, and place controls below with appropriate spacing and overflow behavior."
+        },
+        {
+          "path": "frontend/src/simulator/HypersliceCanvas.tsx",
+          "operation": "modify",
+          "description": "Ensure the canvas container reliably fills its parent height/width on mobile (including correct handling of parent flex/grid sizing) and that the scene resizes cleanly with viewport changes."
+        },
+        {
+          "path": "frontend/src/components/terminal/TerminalCard.tsx",
+          "operation": "modify",
+          "description": "Add optional layout props/classes support so pages can make TerminalCard content fill available height (e.g., enabling a flex column card where the canvas can grow and avoid collapsing)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add small, targeted utility classes (within existing Tailwind layers) to support mobile Simulator sizing/overflow (e.g., a reusable class for a viewport-height canvas region) without introducing new global stylesheet files."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add a terminal-style in-simulation HUD overlay showing particle count and FPS, including an attribution line when the user kernel is active, while keeping HUD updates lightweight.",
+      "acceptanceCriteria": [
+        "The Simulator shows an overlay containing at minimum: particle/point count and FPS.",
+        "When the user simulation kernel mode is active, the overlay includes an attribution line such as “Simulation math: User implementation” (exact phrasing in English; keep it short).",
+        "The overlay does not significantly degrade rendering performance (no per-frame React re-render required for every tick; update at a reasonable cadence)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/simulator/ui/SimulatorHud.tsx",
+          "operation": "modify",
+          "description": "Finalize the HUD overlay styling/structure to match the terminal aesthetic (high-contrast, compact, prominent particle count/FPS) and include the exact attribution line when the selected kernel mode is the user kernel."
+        },
+        {
+          "path": "frontend/src/simulator/HypersliceCanvas.tsx",
+          "operation": "modify",
+          "description": "Render the HUD as an overlay within a positioned canvas wrapper (so it sits on top of the visualization) and pass the minimal props needed (particle count, fps, and kernel mode) without adding heavy re-render pressure."
+        },
+        {
+          "path": "frontend/src/simulator/state/useSimulatorState.ts",
+          "operation": "modify",
+          "description": "Expose the selected kernel mode and any required display flags to the UI so the HUD can conditionally show attribution without duplicating kernel-selection logic."
+        }
+      ]
+    }
+  ]
+}

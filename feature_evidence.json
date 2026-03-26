@@ -1,0 +1,91 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-refactor-the-simulator-rendering-pipeline-so-it-can-run-the-user-s-particle-simulation-implementation-their-math-instead-of-the-current-generated-5d-strand-placeholder-by-introducing-a-clear-swappable-simulation-kernel-interface-and-a-dedicated-module-file-where-the-user-s-algorithm-can-be-inserted-verbatim",
+      "featureTitle": "Refactor the Simulator rendering pipeline so it can run the user’s particle/simulation implementation (their math) instead of the current generated 5D strand placeholder, by introducing a clear, swappable simulation-kernel interface and a dedicated module file where the user’s algorithm can be inserted verbatim.",
+      "files": [
+        "frontend/src/simulator/HypersliceCanvas.tsx",
+        "frontend/src/simulator/kernel/SimulationKernel.ts",
+        "frontend/src/simulator/kernel/placeholderKernel.ts",
+        "frontend/src/simulator/kernel/registry.ts",
+        "frontend/src/simulator/kernel/userKernel.ts",
+        "frontend/src/simulator/state/useSimulatorState.ts",
+        "frontend/src/simulator/ui/SimulatorControls.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-fix-the-simulator-performance-bottlenecks-by-eliminating-per-frame-allocations-and-expensive-re-binding-of-bufferattributes-update-positions-colors-in-place-using-preallocated-typed-arrays-and-mark-attributes-for-update-so-the-simulator-can-scale-to-high-particle-counts-without-collapsing-to-2-fps-at-low-counts",
+      "featureTitle": "Fix the Simulator performance bottlenecks by eliminating per-frame allocations and expensive re-binding of BufferAttributes; update positions/colors in-place using preallocated typed arrays and mark attributes for update, so the Simulator can scale to high particle counts without collapsing to ~2 FPS at low counts.",
+      "files": [
+        "frontend/src/simulator/HypersliceCanvas.tsx",
+        "frontend/src/simulator/kernel/placeholderKernel.ts",
+        "frontend/src/simulator/ui/SimulatorHud.tsx",
+        "frontend/src/simulator/ui/useSimulatorHudStats.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-the-simulator-reliably-visible-and-usable-on-mobile-devices-no-desktop-mode-required-by-fixing-layout-sizing-and-providing-a-mobile-first-canvas-presentation-that-fills-available-viewport-space-and-maintains-correct-aspect-ratio",
+      "featureTitle": "Make the Simulator reliably visible and usable on mobile devices (no desktop mode required) by fixing layout sizing and providing a mobile-first canvas presentation that fills available viewport space and maintains correct aspect ratio.",
+      "files": [
+        "frontend/src/components/terminal/TerminalCard.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/SimulatorPage.tsx",
+        "frontend/src/simulator/HypersliceCanvas.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-in-simulation-hud-overlay-terminal-style-that-mirrors-the-user-s-reference-screenshot-style-prominently-display-particle-count-and-core-runtime-stats-and-include-an-explicit-attribution-line-indicating-the-simulation-math-is-the-user-s-implementation-when-the-user-kernel-is-active",
+      "featureTitle": "Add an in-simulation HUD overlay (terminal-style) that mirrors the user’s reference screenshot style: prominently display particle count and core runtime stats, and include an explicit attribution line indicating the simulation math is the user’s implementation when the user kernel is active.",
+      "files": [
+        "frontend/src/simulator/HypersliceCanvas.tsx",
+        "frontend/src/simulator/state/useSimulatorState.ts",
+        "frontend/src/simulator/ui/SimulatorHud.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "kind": "build_request",
+  "title": "Integrate user-provided particle simulation kernel and fix mobile visibility/performance of Simulator",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Refactor the Simulator rendering pipeline so it can run the user’s particle/simulation implementation (their math) instead of the current generated 5D strand placeholder, by introducing a clear, swappable simulation-kernel interface and a dedicated module file where the user’s algorithm can be inserted verbatim.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "No I want it to be my simulation not yours ... And I want it visible this was mine."
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a documented, code-level interface/contract for a simulation kernel (e.g., init/update that fills typed arrays for positions/colors) used by the Simulator renderer.",
+        "The current placeholder strand generator remains available as a fallback kernel, but the app can be switched to use the user kernel without rewriting the renderer.",
+        "A single, clearly named source file/module exists for the user’s simulation math insertion (with comments indicating exactly what to paste/replace), and the Simulator uses it when selected.",
+        "No user-facing copy claims the simulation math is authored by the app; attribution wording is supported (see REQ-13)."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Fix the Simulator performance bottlenecks by eliminating per-frame allocations and expensive re-binding of BufferAttributes; update positions/colors in-place using preallocated typed arrays and mark attributes for update, so the Simulator can scale to high particle counts without collapsing to ~2 FPS at low counts.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "yours is bogging at 2 fps with only what 500 way different."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The render loop does not allocate new Float32Array buffers every frame for positions/colors at steady state.",
+        "The render loop does not call geometry.setAttribute(...) every frame for existing attributes; it updates the underlying array data and sets needsUpdate flags appropriately.",
+        "A basic on-screen FPS readout (or reuse of an existing metrics hook) demonstrates improved stability versus the previous implementation at the same count settings.",
+        "Performance-critical randomness is not recalculated per particle per frame unless explicitly required by the active kernel."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Make the Simulator reliably visible and usable on mobile devices (no desktop mode required) by fixing layout sizing and providing a mobile-first canvas presentation that fills available viewport space and maintains correct aspect ratio.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ],
+        "quotes": [
+          "on my phone I can't see anything at all",
+          "And I want it visible this was mine."
+        ]
+      },
+      "acceptanceCriteria": [
+        "On narrow/mobile widths, the Simulator canvas has a responsive height (not a fixed desktop-centric height) and is visible without enabling desktop mode.",
+        "The Simulator page layout adapts so the canvas remains prominent (e.g., canvas first, controls below or collapsible) and does not render at near-zero height due to parent/container sizing.",
+        "A user can interact with the scene on mobile without controls obstructing the visualization (e.g., scroll/overflow behavior is correct)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add an in-simulation HUD overlay (terminal-style) that mirrors the user’s reference screenshot style: prominently display particle count and core runtime stats, and include an explicit attribution line indicating the simulation math is the user’s implementation when the user kernel is active.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "And I want it visible this was mine.  Do you see how the 1,360,000 particles loaded on jsfiddle"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Simulator shows an overlay containing at minimum: particle/point count and FPS.",
+        "When the user simulation kernel mode is active, the overlay includes an attribution line such as “Simulation math: User implementation” (exact phrasing in English; keep it short).",
+        "The overlay does not significantly degrade rendering performance (no per-frame React re-render required for every tick; update at a reasonable cadence)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Keep the backend single-actor architecture; do not introduce additional backend services (no change required for this request).",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Do not invent or replace the user’s algorithm with a new simulation math model; only provide a clean integration point and renderer capable of running the user’s provided kernel.",
+    "Do not add login, Internet Identity flows, or persistence work as part of this request unless explicitly requested.",
+    "Do not add external services, third-party auth, or non-IC storage/databases."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T09:05:14.561Z",
+  "summary": "Implemented a swappable simulation-kernel architecture (user + placeholder), refactored the render loop to update preallocated typed arrays in-place (no per-frame BufferAttribute rebinds), and added a terminal-style HUD overlay with FPS/particle count and user-kernel attribution. Some mobile visibility/layout requirements are not clearly satisfied based on the provided diff excerpt, and there are unrelated theme/styling changes not explicitly requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Make the Simulator reliably visible and usable on mobile devices by fixing layout sizing and providing a mobile-first canvas presentation that fills available viewport space and maintains correct aspect ratio.",
+      "reason": "The diff shows the Simulator canvas still constrained by a fixed-height card container (h-[70vh] with lg:h-[600px]) and does not clearly demonstrate viewport-filling mobile sizing or specific mobile overflow/interaction adjustments to prevent controls from obstructing the visualization. Aspect-ratio handling is not explicitly addressed beyond default Canvas behavior.",
+      "evidence": [
+        "frontend/src/pages/SimulatorPage.tsx",
+        "frontend/src/simulator/HypersliceCanvas.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Global theme/CRT background and extensive terminal styling updates unrelated to simulator-kernel integration/performance/mobile visibility requirements.",
+      "reason": "BuildRequest focuses on simulator kernel integration, performance fixes, mobile visibility/layout, and HUD overlay. Broad CSS theming/background changes are not requested in REQ-10..REQ-13.",
+      "evidence": [
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "description": "TerminalCard layout refactor (flex column/min-h-0 behavior) beyond what is explicitly requested.",
+      "reason": "Not explicitly requested by REQ-10..REQ-13 (though it may indirectly support layout).",
+      "evidence": [
+        "frontend/src/components/terminal/TerminalCard.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/terminal/TerminalCard.tsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/SimulatorPage.tsx",
+    "frontend/src/simulator/HypersliceCanvas.tsx",
+    "frontend/src/simulator/kernel/SimulationKernel.ts",
+    "frontend/src/simulator/kernel/placeholderKernel.ts",
+    "frontend/src/simulator/kernel/registry.ts",
+    "frontend/src/simulator/kernel/userKernel.ts",
+    "frontend/src/simulator/state/useSimulatorState.ts",
+    "frontend/src/simulator/ui/SimulatorControls.tsx",
+    "frontend/src/simulator/ui/SimulatorHud.tsx",
+    "frontend/src/simulator/ui/useSimulatorHudStats.ts",
+    "project_state.json"
+  ]
+}
